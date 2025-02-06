@@ -43,7 +43,7 @@ export default function AuthPage() {
         <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle className="text-2xl font-bold text-center">
-              Meal Credit Management
+              dahir!
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -139,7 +139,7 @@ export default function AuthPage() {
       <div className="hidden md:flex flex-col justify-center p-8 bg-muted">
         <div className="max-w-md mx-auto">
           <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            Meal Credit Management System
+            dahir!
           </h1>
           <p className="text-lg text-muted-foreground">
             Efficiently manage meal credits for construction workers. Track meals, record payments, and maintain credit balances all in one place.
