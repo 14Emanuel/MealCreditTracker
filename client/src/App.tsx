@@ -4,6 +4,7 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "./hooks/use-auth";
 import { ProtectedRoute } from "./lib/protected-route";
+import { Layout } from "@/components/layout";
 
 import HomePage from "@/pages/home-page";
 import AuthPage from "@/pages/auth-page";
@@ -11,13 +12,21 @@ import WorkersPage from "@/pages/workers";
 import TransactionsPage from "@/pages/transactions";
 import NotFound from "@/pages/not-found";
 
+function ProtectedPage({ component: Component }: { component: () => React.JSX.Element }) {
+  return (
+    <Layout>
+      <Component />
+    </Layout>
+  );
+}
+
 function Router() {
   return (
     <Switch>
       <Route path="/auth" component={AuthPage} />
-      <ProtectedRoute path="/" component={HomePage} />
-      <ProtectedRoute path="/workers" component={WorkersPage} />
-      <ProtectedRoute path="/transactions" component={TransactionsPage} />
+      <ProtectedRoute path="/" component={() => <ProtectedPage component={HomePage} />} />
+      <ProtectedRoute path="/workers" component={() => <ProtectedPage component={WorkersPage} />} />
+      <ProtectedRoute path="/transactions" component={() => <ProtectedPage component={TransactionsPage} />} />
       <Route component={NotFound} />
     </Switch>
   );
