@@ -1,0 +1,89 @@
+Here's an updated structure focusing on meal and credit management with manual payment recording:
+
+---
+
+### 1. User & Role Management
+
+- **Roles & Accounts:**  
+  - **Hotel Managers:** Manage meal entries, record customer payments, and access analytics.  
+  - **Construction Workers/Customers:** Their profiles capture individual meal consumption and credit history.  
+  - **Administrators:** Oversee the overall system and manage subscriptions/payments for using the app.
+
+- **Hotel Manager Subscription:**  
+  - **SaaS Billing Module:** Manage subscriptions (monthly/annually) for hotel managers to access the system.
+  - **Payment Recording for App Usage:** Manual or automated payment recording for hotel managers to ensure access.
+
+---
+
+### 2. Meal Transaction Tracking
+
+- **Transaction Logging:**  
+  - Record each meal served with details such as date, time, meal type, and cost.
+  - Option to use barcode/QR code scanning for quick data entry.
+
+- **Pricing & Meal Configuration:**  
+  - Set up different pricing for meal types if needed.
+  - Ability to modify meal prices as required.
+
+---
+
+### 3. Credit Accumulation & Billing
+
+- **Real-Time Credit Updates:**  
+  - Automatically add the cost of each meal to the customer's outstanding credit.
+  - Maintain an up-to-date balance for every construction worker.
+
+- **Weekly Aggregation & Invoicing:**  
+  - Generate weekly summaries showing total consumption, accrued credit, and payments received.
+  - Create invoices or receipts for each customer based on their weekly consumption.
+
+---
+
+### 4. Payment Recording & Reconciliation
+
+- **Manual Payment Entry:**  
+  - Allow hotel managers to input cash payments received from customers (partial or full).
+  - The system deducts these payments from the customer’s outstanding credit.
+
+- **Payment History & Reconciliation:**  
+  - Maintain a detailed log of all payments entered.
+  - Automatic computation of remaining balances after each payment update.
+
+---
+
+### 5. Reporting & Analytics
+
+- **Dashboard Overview:**  
+  - Visual representation of meal consumption, outstanding credits, and received payments.
+  - Quick insights into daily/weekly performance.
+
+- **Custom Reports:**  
+  - Generate detailed reports filtered by date, customer, or hotel location.
+  - Export options for reconciliation and auditing.
+
+---
+
+### 6. Notifications & Alerts
+
+- **Payment & Credit Alerts:**  
+  - Notify hotel managers of overdue or pending credits.
+  - Reminders for weekly settlements and unrecorded payments.
+
+- **Subscription Alerts:**  
+  - Alerts for upcoming or overdue subscription payments for app usage.
+
+---
+
+### 7. System Administration & Security
+
+- **Data Security:**  
+  - Secure login, data encryption, and role-based access control.
+  - Comprehensive audit logs for all transactions and changes.
+
+- **Mobile/Responsive Design:**  
+  - User-friendly interface optimized for mobile devices for on-site data entry.
+  - Offline mode to ensure continued operation with data syncing when connectivity is available.
+
+---
+
+This structure provides a robust foundation for managing meal transactions, tracking credits, and recording manual cash payments, all while offering a clear pathway for monetizing the system through hotel manager subscriptions.
