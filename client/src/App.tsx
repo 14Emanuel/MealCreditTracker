@@ -11,6 +11,7 @@ import AuthPage from "@/pages/auth-page";
 import WorkersPage from "@/pages/workers";
 import TransactionsPage from "@/pages/transactions";
 import NotFound from "@/pages/not-found";
+import SubscriptionPage from "@/pages/subscription";
 
 function ProtectedPage({ component: Component }: { component: () => React.JSX.Element }) {
   return (
@@ -27,6 +28,7 @@ function Router() {
       <ProtectedRoute path="/" component={() => <ProtectedPage component={HomePage} />} />
       <ProtectedRoute path="/workers" component={() => <ProtectedPage component={WorkersPage} />} />
       <ProtectedRoute path="/transactions" component={() => <ProtectedPage component={TransactionsPage} />} />
+      <ProtectedRoute path="/subscription" component={() => <ProtectedPage component={SubscriptionPage} />} />
       <Route component={NotFound} />
     </Switch>
   );

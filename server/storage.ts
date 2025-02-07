@@ -1,9 +1,10 @@
 import { Worker, Meal, Payment, InsertWorker, InsertMeal, InsertPayment, User, InsertUser, workers, meals, payments, users } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, and, gte } from "drizzle-orm";
 import session from "express-session";
 import connectPg from "connect-pg-simple";
 import { pool } from "./db";
+import { subscriptionPayments, type SubscriptionPayment, type InsertSubscriptionPayment } from "@shared/schema";
 
 const PostgresSessionStore = connectPg(session);
 
@@ -24,6 +25,12 @@ export interface IStorage {
   createPayment(payment: InsertPayment): Promise<Payment>;
 
   sessionStore: session.Store;
+
+  // Subscription methods
+  createSubscriptionPayment(payment: InsertSubscriptionPayment): Promise<SubscriptionPayment>;
+  updateSubscriptionPayment(id: number, status: string, receiptNumber?: string): Promise<SubscriptionPayment>;
+  getActiveSubscription(userId: number): Promise<boolean>;
+  activateSubscription(userId: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -104,6 +111,53 @@ export class DatabaseStorage implements IStorage {
     const [payment] = await db.insert(payments).values(insertPayment).returning();
     await this.updateWorkerBalance(insertPayment.workerId, -insertPayment.amount);
     return payment;
+  }
+
+  async createSubscriptionPayment(insertPayment: InsertSubscriptionPayment): Promise<SubscriptionPayment> {
+    const [payment] = await db.insert(subscriptionPayments)
+      .values(insertPayment)
+      .returning();
+    return payment;
+  }
+
+  async updateSubscriptionPayment(
+    id: number,
+    status: string,
+    receiptNumber?: string
+  ): Promise<SubscriptionPayment> {
+    const [payment] = await db.update(subscriptionPayments)
+      .set({ 
+        status,
+        ...(receiptNumber && { mpesaReceiptNumber: receiptNumber })
+      })
+      .where(eq(subscriptionPayments.id, id))
+      .returning();
+    return payment;
+  }
+
+  async getActiveSubscription(userId: number): Promise<boolean> {
+    const [user] = await db.select()
+      .from(users)
+      .where(
+        and(
+          eq(users.id, userId),
+          eq(users.isSubscribed, true),
+          gte(users.subscriptionEndDate, new Date())
+        )
+      );
+    return !!user;
+  }
+
+  async activateSubscription(userId: number): Promise<void> {
+    const endDate = new Date();
+    endDate.setDate(endDate.getDate() + 7); // 1 week subscription
+
+    await db.update(users)
+      .set({ 
+        isSubscribed: true,
+        subscriptionEndDate: endDate
+      })
+      .where(eq(users.id, userId));
   }
 }
 
