@@ -5,11 +5,15 @@ import { cn } from "@/lib/utils";
 import { Users, Home, Receipt, LogOut, CreditCard } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
+interface SubscriptionStatus {
+  isActive: boolean;
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const { logoutMutation } = useAuth();
   const [location] = useLocation();
 
-  const { data: subscriptionStatus } = useQuery({
+  const { data: subscriptionStatus } = useQuery<SubscriptionStatus>({
     queryKey: ["/api/subscription/status"],
   });
 
