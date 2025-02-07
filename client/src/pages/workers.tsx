@@ -116,7 +116,7 @@ export default function WorkersPage() {
               <TableRow key={worker.id}>
                 <TableCell>{worker.name}</TableCell>
                 <TableCell>{worker.employeeId}</TableCell>
-                <TableCell className="text-right">${worker.balance.toFixed(2)}</TableCell>
+                <TableCell className="text-right">KSH {worker.balance.toFixed(2)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -241,7 +241,7 @@ export default function TransactionsPage() {
                     <TableCell>{format(new Date(meal.date), 'MMM dd, yyyy')}</TableCell>
                     <TableCell>{workers?.find(w => w.id === meal.workerId)?.name}</TableCell>
                     <TableCell className="capitalize">{meal.type}</TableCell>
-                    <TableCell className="text-right">${meal.cost.toFixed(2)}</TableCell>
+                    <TableCell className="text-right">KSH {meal.cost.toFixed(2)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -261,7 +261,7 @@ export default function TransactionsPage() {
                   <TableRow key={payment.id}>
                     <TableCell>{format(new Date(payment.date), 'MMM dd, yyyy')}</TableCell>
                     <TableCell>{workers?.find(w => w.id === payment.workerId)?.name}</TableCell>
-                    <TableCell className="text-right">${payment.amount.toFixed(2)}</TableCell>
+                    <TableCell className="text-right">KSH {payment.amount.toFixed(2)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
