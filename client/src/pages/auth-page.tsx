@@ -22,7 +22,7 @@ export default function AuthPage() {
   }, [user, setLocation]);
 
   const loginForm = useForm({
-    resolver: zodResolver(insertUserSchema),
+    resolver: zodResolver(insertUserSchema.pick({ username: true, password: true })),
     defaultValues: {
       username: "",
       password: "",
@@ -34,6 +34,7 @@ export default function AuthPage() {
     defaultValues: {
       username: "",
       password: "",
+      phoneNumber: "",
     },
   });
 
@@ -117,6 +118,19 @@ export default function AuthPage() {
                           <FormLabel>Password</FormLabel>
                           <FormControl>
                             <Input type="password" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={registerForm.control}
+                      name="phoneNumber"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Phone Number (254XXXXXXXXX)</FormLabel>
+                          <FormControl>
+                            <Input {...field} placeholder="254XXXXXXXXX" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
